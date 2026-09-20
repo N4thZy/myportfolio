@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Jonathan Atillo — Front-End Web Developer</title>
+<meta name="description" content="Jonathan Atillo is a Front-End Web Developer in Cebu, Philippines, building responsive, user-friendly websites and custom WordPress themes with HTML, CSS and JavaScript." />
+<meta name="author" content="Jonathan Atillo" />
+<meta name="theme-color" content="#07090c" />
+<link rel="canonical" href="https://jonathanatillo.dev/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Jonathan Atillo" />
+<meta property="og:title" content="Jonathan Atillo — Front-End Web Developer" />
+<meta property="og:description" content="Front-End Web Developer specializing in responsive websites, custom WordPress themes and pixel-accurate Figma-to-code builds." />
+<meta property="og:url" content="https://jonathanatillo.dev/" />
+<meta property="og:image" content="https://jonathanatillo.dev/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Jonathan Atillo — Front-End Web Developer" />
+<meta name="twitter:description" content="Front-End Web Developer specializing in responsive websites, custom WordPress themes and pixel-accurate Figma-to-code builds." />
+<meta name="twitter:image" content="https://jonathanatillo.dev/og.png" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2307090c'/><path d='M20 18h24M32 18v22a8 8 0 0 1-8 8h-2' stroke='%2322e3d3' stroke-width='6' fill='none' stroke-linecap='round'/></svg>" />
+<link rel="preconnect" href="https://s.wordpress.com" />
+<link rel="dns-prefetch" href="https://s.wordpress.com" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<style>
+/* ============ DESIGN TOKENS ============ */
+:root{
+  --bg-color:#07090c;
+  --bg-elev:#0c1015;
+  --surface:#11161d;
+  --surface-2:#161d26;
+  --border:#232c38;
+  --border-strong:#313d4d;
+  --text-primary:#eef3f8;
+  --text-secondary:#a7b4c4;
+  --text-muted:#7c8aa0;
+  --accent:#22e3d3;
+  --accent-ink:#04211f;
+  --accent-soft:rgba(34,227,211,.12);
+  --contrast:#ff8a5b;
+  --contrast-soft:rgba(255,138,91,.14);
+  --ok:#54d98c;
+  --danger:#ff6b6b;
+
+  --font-head:"Space Grotesk",system-ui,sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,sans-serif;
+
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px;
+  --sp-6:32px; --sp-7:48px; --sp-8:64px; --sp-9:96px; --sp-10:128px;
+
+  --radius-s:8px; --radius-m:14px; --radius-l:20px; --radius-pill:999px;
+  --shadow-1:0 1px 2px rgba(0,0,0,.4);
+  --shadow-2:0 18px 40px rgba(0,0,0,.45);
+  --shadow-glow:0 0 0 1px rgba(34,227,211,.35), 0 12px 36px rgba(34,227,211,.14);
+
+  --transition:220ms cubic-bezier(.4,0,.2,1);
+  --transition-slow:420ms cubic-bezier(.22,1,.36,1);
+  --maxw:1375px;
+  --nav-h:72px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  background:var(--bg-color);
+  color:var(--text-primary);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.65;
+  overflow-x:hidden;
+  min-width:320px;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg,canvas{max-width:100%;display:block;}
+h1,h2,h3,h4{font-family:var(--font-head);line-height:1.12;margin:0;letter-spacing:-.02em;font-weight:600;}
+h1{font-size:60px;}
+h2{font-size:40px;}
+h3{font-size:24px;}
+h4{font-size:19px;}
+p{margin:0;}
+ul{margin:0;padding:0;list-style:none;}
+a{color:var(--accent);text-decoration:none;transition:color var(--transition);}
+a:hover{color:#6ff3e7;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px;}
+::selection{background:var(--accent);color:var(--accent-ink);}
+
+/* ============ CANVAS ============ */
+#bg-canvas{
+  position:fixed;inset:0;width:100%;height:100%;
+  z-index:-1;pointer-events:none;display:block;
+}
+.bg-veil{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(900px 600px at 78% -8%, rgba(34,227,211,.10), transparent 62%),
+             radial-gradient(700px 520px at 6% 12%, rgba(255,138,91,.07), transparent 60%);
+}
+
+/* ============ LAYOUT ============ */
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding-left:var(--sp-6);padding-right:var(--sp-6);}
+.section{padding-top:var(--sp-9);padding-bottom:var(--sp-9);}
+.row{display:flex;flex-wrap:wrap;gap:var(--sp-5);}
+.stack{display:flex;flex-direction:column;}
+
+/* ============ HEADER ============ */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  height:var(--nav-h);
+  display:flex;align-items:center;
+  background:rgba(7,9,12,.72);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;
+  transition:border-color var(--transition),background var(--transition);
+}
+.site-header.is-stuck{border-bottom-color:var(--border);background:rgba(7,9,12,.9);}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-5);width:100%;}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text-primary);font-family:var(--font-head);font-weight:700;font-size:17px;letter-spacing:-.01em;min-height:44px;}
+.brand:hover{color:var(--text-primary);}
+.brand .mark{width:36px;height:36px;flex:0 0 36px;transition:transform var(--transition-slow);}
+.brand:hover .mark{transform:rotate(-8deg) scale(1.06);}
+.brand .brand-sub{color:var(--text-muted);font-family:var(--font-body);font-weight:500;font-size:13px;letter-spacing:.06em;text-transform:uppercase;}
+
+.nav-desktop{display:flex;align-items:center;gap:var(--sp-2);}
+.nav-link{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:0 14px;border-radius:var(--radius-s);
+  color:var(--text-secondary);font-size:16px;font-weight:500;
+  transition:color var(--transition),background var(--transition);
+}
+.nav-link::after{
+  content:"";position:absolute;left:14px;right:14px;bottom:8px;height:2px;
+  background:var(--accent);transform:scaleX(0);transform-origin:left;
+  transition:transform var(--transition);border-radius:2px;
+}
+.nav-link:hover{color:var(--text-primary);background:rgba(255,255,255,.04);text-decoration:none;}
+.nav-link:hover::after,.nav-link.is-active::after{transform:scaleX(1);}
+.nav-link.is-active{color:var(--text-primary);}
+.header-cta{display:inline-flex;}
+
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:48px;padding:0 22px;border-radius:var(--radius-pill);
+  font-family:var(--font-body);font-size:16px;font-weight:600;line-height:1;
+  border:1px solid transparent;cursor:pointer;text-decoration:none;
+  transition:background var(--transition),color var(--transition),border-color var(--transition),box-shadow var(--transition),transform var(--transition);
+  will-change:transform;
+}
+.btn:hover{text-decoration:none;transform:translateY(-2px);}
+.btn:active{transform:translateY(0) scale(.985);}
+.btn-primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 24px rgba(34,227,211,.18);}
+.btn-primary:hover{background:#4defdf;color:var(--accent-ink);box-shadow:0 14px 34px rgba(34,227,211,.30);}
+.btn-primary:focus-visible{box-shadow:0 0 0 4px rgba(34,227,211,.28);}
+.btn-ghost{background:transparent;color:var(--text-primary);border-color:var(--border-strong);}
+.btn-ghost:hover{background:rgba(255,255,255,.05);border-color:var(--accent);color:var(--text-primary);box-shadow:0 10px 28px rgba(0,0,0,.35);}
+.btn-sm{min-height:44px;padding:0 18px;font-size:15px;}
+.btn-block{width:100%;}
+
+/* ============ PILLS / BADGES ============ */
+.pill{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 14px;border-radius:var(--radius-pill);
+  background:var(--accent-soft);border:1px solid rgba(34,227,211,.30);
+  color:#8df3e9;font-size:14px;font-weight:600;letter-spacing:.01em;
+}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(84,217,140,.6);animation:pulse 2.4s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(84,217,140,.55);}70%{box-shadow:0 0 0 10px rgba(84,217,140,0);}100%{box-shadow:0 0 0 0 rgba(84,217,140,0);}}
+.tag{
+  display:inline-flex;align-items:center;padding:5px 11px;border-radius:var(--radius-s);
+  background:var(--surface-2);border:1px solid var(--border);
+  color:var(--text-secondary);font-size:14px;font-weight:500;
+  transition:border-color var(--transition),color var(--transition),background var(--transition);
+}
+.tag:hover{border-color:var(--accent);color:var(--text-primary);}
+.badge-cat{
+  display:inline-flex;align-items:center;padding:5px 11px;border-radius:var(--radius-pill);
+  background:var(--contrast-soft);border:1px solid rgba(255,138,91,.3);
+  color:#ffb694;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-head);font-size:14px;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--accent);
+}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--accent);border-radius:2px;}
+.lead{font-size:19px;color:var(--text-secondary);max-width:660px;}
+.muted{color:var(--text-muted);}
+
+/* ============ CARD ============ */
+.card{
+  position:relative;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-l);padding:var(--sp-5);
+  transition:border-color var(--transition),transform var(--transition),box-shadow var(--transition),background var(--transition);
+  overflow:hidden;
+}
+.card::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%), rgba(34,227,211,.14), transparent 60%);
+  transition:opacity var(--transition);
+}
+.card:hover{border-color:var(--border-strong);transform:translateY(-4px);box-shadow:var(--shadow-2);background:var(--surface-2);}
+.card:hover::before{opacity:1;}
+
+/* ============ VIEWS ============ */
+.view{display:none;}
+.view.is-active{display:block;}
+
+/* ============ HERO ============ */
+.hero{padding-top:var(--sp-8);padding-bottom:var(--sp-9);}
+.hero-inner{display:flex;flex-wrap:wrap;gap:var(--sp-7);align-items:center;}
+.hero-copy{flex:1 1 520px;min-width:0;}
+.hero-visual{flex:1 1 460px;min-width:0;}
+.hero h1{margin-top:var(--sp-4);margin-bottom:var(--sp-4);}
+.hero h1 .grad{
+  background:linear-gradient(100deg,var(--accent),#9ef7ee 45%,var(--contrast));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-sub{font-size:19px;color:var(--text-secondary);max-width:580px;margin-bottom:var(--sp-6);}
+.hero-actions{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin-bottom:var(--sp-6);}
+.hero-stats{display:flex;flex-wrap:wrap;gap:var(--sp-6);padding-top:var(--sp-5);border-top:1px solid var(--border);}
+.stat-num{font-family:var(--font-head);font-size:30px;font-weight:700;color:var(--text-primary);}
+.stat-label{font-size:14px;color:var(--text-muted);letter-spacing:.04em;}
+
+/* code sandbox */
+.sandbox{
+  background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius-l);
+  box-shadow:var(--shadow-2);overflow:hidden;
+}
+.sandbox-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#0a0e13;border-bottom:1px solid var(--border);}
+.sb-dot{width:11px;height:11px;border-radius:50%;}
+.sb-dot.r{background:#ff5f57;}.sb-dot.y{background:#febc2e;}.sb-dot.g{background:#28c840;}
+.sandbox-file{margin-left:8px;font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;font-size:14px;color:var(--text-muted);}
+.sandbox-tabs{display:flex;gap:4px;padding:8px 10px;border-bottom:1px solid var(--border);background:#090d12;flex-wrap:wrap;}
+.sb-tab{
+  min-height:44px;padding:0 14px;display:inline-flex;align-items:center;
+  background:transparent;border:1px solid transparent;border-radius:var(--radius-s);
+  font-family:ui-monospace,Menlo,monospace;font-size:14px;color:var(--text-muted);cursor:pointer;
+  transition:all var(--transition);
+}
+.sb-tab:hover{color:var(--text-primary);background:rgba(255,255,255,.05);}
+.sb-tab[aria-selected="true"]{color:var(--accent);background:var(--accent-soft);border-color:rgba(34,227,211,.3);}
+.sandbox-body{padding:18px 20px 22px;min-height:268px;}
+pre.code{margin:0;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:14px;line-height:1.85;color:#cbd6e4;overflow-x:auto;white-space:pre;}
+.c-key{color:#ff8a5b;}.c-fn{color:#22e3d3;}.c-str{color:#9ef7ee;}.c-com{color:#5d6b7f;font-style:italic;}.c-num{color:#ffb694;}.c-tag{color:#7aa2f7;}
+
+/* ============ SECTION HEAD ============ */
+.sec-head{max-width:720px;margin-bottom:var(--sp-7);}
+.sec-head h2{margin-top:var(--sp-3);margin-bottom:var(--sp-3);}
+
+/* ============ GRID CARDS (flexbox) ============ */
+.cards{display:flex;flex-wrap:wrap;gap:var(--sp-5);}
+.cards > *{flex:1 1 340px;min-width:0;}
+.cards-3 > *{flex:1 1 300px;}
+
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-bottom:var(--sp-6);}
+.filter,.site-filter{
+  min-height:44px;padding:0 18px;display:inline-flex;align-items:center;
+  border-radius:var(--radius-pill);border:1px solid var(--border);
+  background:var(--surface);color:var(--text-secondary);
+  font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;
+  transition:all var(--transition);
+}
+.filter:hover,.site-filter:hover{color:var(--text-primary);border-color:var(--border-strong);background:var(--surface-2);transform:translateY(-1px);}
+.filter[aria-pressed="true"],.site-filter[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+.project{display:flex;flex-direction:column;gap:var(--sp-4);}
+.project-top{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);}
+.project-year{font-family:ui-monospace,Menlo,monospace;font-size:14px;color:var(--text-muted);}
+.project h3{margin-bottom:6px;}
+.project p{color:var(--text-secondary);font-size:16px;}
+.metrics{display:flex;flex-wrap:wrap;gap:var(--sp-4);padding:var(--sp-4) 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.metric-num{font-family:var(--font-head);font-size:22px;font-weight:700;color:var(--accent);}
+.metric-label{font-size:13px;color:var(--text-muted);}
+.tags{display:flex;flex-wrap:wrap;gap:var(--sp-2);}
+.project-links{display:flex;flex-wrap:wrap;gap:var(--sp-4);margin-top:auto;padding-top:var(--sp-2);}
+.ilink{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-size:15px;font-weight:600;color:var(--text-secondary);transition:color var(--transition),gap var(--transition);}
+.ilink:hover{color:var(--accent);gap:11px;}
+.ilink svg{width:16px;height:16px;flex:0 0 16px;}
+
+/* timeline */
+.timeline{position:relative;padding-left:var(--sp-6);}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--accent),var(--border) 60%,transparent);}
+.tl-item{position:relative;padding-bottom:var(--sp-7);}
+.tl-item:last-child{padding-bottom:0;}
+.tl-item::before{content:"";position:absolute;left:calc(var(--sp-6) * -1);top:9px;width:16px;height:16px;border-radius:50%;background:var(--bg-color);border:2px solid var(--accent);}
+.tl-meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-2);}
+.tl-date{font-family:ui-monospace,Menlo,monospace;font-size:14px;color:var(--accent);}
+.tl-company{color:var(--text-secondary);font-weight:600;}
+.tl-list{margin-top:var(--sp-3);display:flex;flex-direction:column;gap:10px;}
+.tl-list li{position:relative;padding-left:22px;color:var(--text-secondary);font-size:16px;}
+.tl-list li::before{content:"";position:absolute;left:0;top:10px;width:8px;height:8px;border-radius:2px;background:var(--contrast);}
+
+/* skills */
+.skill-group h4{margin-bottom:var(--sp-3);display:flex;align-items:center;gap:10px;}
+.skill-group h4 span{font-family:ui-monospace,Menlo,monospace;font-size:14px;color:var(--accent);}
+
+/* contact */
+.contact-layout{display:flex;flex-wrap:wrap;gap:var(--sp-6);align-items:flex-start;}
+.contact-form-wrap{flex:1 1 520px;min-width:0;}
+.contact-aside{flex:1 1 320px;min-width:0;}
+.field{display:flex;flex-direction:column;gap:8px;margin-bottom:var(--sp-4);}
+.field label{font-size:15px;font-weight:600;color:var(--text-secondary);}
+.field input,.field textarea,.field select{
+  width:100%;min-height:48px;padding:13px 15px;font-family:var(--font-body);font-size:16px;
+  color:var(--text-primary);background:var(--bg-elev);
+  border:1px solid var(--border);border-radius:var(--radius-m);
+  transition:border-color var(--transition),box-shadow var(--transition),background var(--transition);
+}
+.field textarea{min-height:140px;resize:vertical;line-height:1.6;}
+.field input::placeholder,.field textarea::placeholder{color:#5d6b7f;}
+.field input:hover,.field textarea:hover,.field select:hover{border-color:var(--border-strong);}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(34,227,211,.14);background:#0b1016;}
+.field.has-error input,.field.has-error textarea{border-color:var(--danger);}
+.err{font-size:14px;color:var(--danger);min-height:0;display:none;}
+.field.has-error .err{display:block;}
+.contact-line{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-3) 0;border-bottom:1px solid var(--border);min-height:56px;}
+.contact-line:last-child{border-bottom:none;}
+.ic{width:40px;height:40px;flex:0 0 40px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-s);background:var(--accent-soft);color:var(--accent);}
+.ic svg{width:18px;height:18px;}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,24px);
+  z-index:200;display:flex;align-items:center;gap:12px;
+  padding:14px 20px;border-radius:var(--radius-pill);
+  background:var(--surface-2);border:1px solid var(--accent);
+  box-shadow:var(--shadow-glow);color:var(--text-primary);font-weight:600;font-size:16px;
+  opacity:0;pointer-events:none;max-width:calc(100% - 32px);
+}
+.toast .ok{color:var(--ok);display:flex;}
+
+/* footer */
+.site-footer{border-top:1px solid var(--border);background:rgba(9,12,16,.7);margin-top:var(--sp-8);}
+.footer-top{display:flex;flex-wrap:wrap;gap:var(--sp-7);padding-top:var(--sp-8);padding-bottom:var(--sp-7);}
+.footer-brand{flex:1 1 320px;min-width:0;}
+.footer-col{flex:1 1 180px;min-width:0;}
+.footer-col h4{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:var(--sp-3);font-family:var(--font-body);font-weight:600;}
+.footer-col a{display:inline-flex;align-items:center;min-height:44px;color:var(--text-secondary);font-size:16px;}
+.footer-col a:hover{color:var(--accent);}
+.footer-bottom{display:flex;flex-wrap:wrap;gap:var(--sp-3);justify-content:space-between;align-items:center;padding:var(--sp-4) 0 var(--sp-6);border-top:1px solid var(--border);color:var(--text-muted);font-size:15px;}
+
+/* ============ MOBILE NAV ============ */
+.burger{
+  display:none;width:48px;height:48px;align-items:center;justify-content:center;
+  background:transparent;border:1px solid var(--border);border-radius:var(--radius-s);
+  cursor:pointer;transition:border-color var(--transition),background var(--transition);
+}
+.burger:hover{border-color:var(--accent);background:rgba(255,255,255,.04);}
+.burger span{display:block;width:20px;height:2px;background:var(--text-primary);border-radius:2px;position:relative;transition:background var(--transition);}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:var(--text-primary);border-radius:2px;transition:transform var(--transition),top var(--transition);}
+.burger span::before{top:-6px;}
+.burger span::after{top:6px;}
+.burger[aria-expanded="true"] span{background:transparent;}
+.burger[aria-expanded="true"] span::before{top:0;transform:rotate(45deg);}
+.burger[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg);}
+
+.scrim{
+  position:fixed;inset:0;z-index:80;background:rgba(3,5,8,.68);
+  backdrop-filter:blur(3px);opacity:0;visibility:hidden;
+  transition:opacity var(--transition),visibility var(--transition);
+}
+.scrim.is-open{opacity:1;visibility:visible;}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;z-index:90;width:320px;max-width:86vw;
+  background:var(--bg-elev);border-left:1px solid var(--border);
+  padding:var(--sp-5);display:flex;flex-direction:column;gap:var(--sp-2);
+  transform:translateX(100%);transition:transform var(--transition-slow);
+  overflow-y:auto;visibility:hidden;
+}
+.drawer.is-open{transform:translateX(0);visibility:visible;}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--sp-4);}
+.drawer-close{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:transparent;border:1px solid var(--border);border-radius:var(--radius-s);color:var(--text-primary);font-size:22px;line-height:1;cursor:pointer;transition:all var(--transition);}
+.drawer-close:hover{border-color:var(--accent);color:var(--accent);}
+.drawer .nav-link{justify-content:flex-start;min-height:52px;font-size:18px;padding:0 12px;width:100%;}
+.drawer .btn{margin-top:var(--sp-4);}
+.drawer-foot{margin-top:auto;padding-top:var(--sp-5);border-top:1px solid var(--border);color:var(--text-muted);font-size:14px;}
+
+/* ============ BREAKPOINTS ============ */
+@media (max-width:1400px){ :root{--maxw:1300px;} }
+@media (max-width:1300px){ :root{--maxw:1200px;} h1{font-size:54px;} }
+@media (max-width:1200px){
+  :root{--maxw:1040px;--sp-9:80px;}
+  h1{font-size:48px;} h2{font-size:36px;}
+  .cards > *{flex:1 1 320px;}
+}
+@media (max-width:1100px){
+  :root{--maxw:960px;}
+  .hero-inner{gap:var(--sp-6);}
+  .hero-copy,.hero-visual{flex:1 1 420px;}
+}
+@media (max-width:1000px){
+  /* exactly 2 columns from 1000px down to 800px */
+  .wrap{padding-left:var(--sp-5);padding-right:var(--sp-5);}
+  .nav-desktop,.header-cta{display:none;}
+  .burger{display:flex;}
+  .hero-inner{flex-direction:column;align-items:stretch;}
+  .hero-copy,.hero-visual{flex:1 1 100%;width:100%;}
+  h1{font-size:44px;}
+  .cards{gap:var(--sp-4);}
+  .cards > *{flex:0 0 calc(50% - (var(--sp-4) / 2));max-width:calc(50% - (var(--sp-4) / 2));}
+  .contact-form-wrap,.contact-aside{flex:1 1 100%;}
+  .footer-brand{flex:1 1 100%;}
+  .footer-col{flex:0 0 calc(50% - (var(--sp-7) / 2));}
+}
+@media (max-width:800px){
+  :root{--sp-9:64px;--sp-8:48px;}
+  h1{font-size:40px;} h2{font-size:32px;} h3{font-size:22px;}
+  .hero-sub,.lead{font-size:18px;}
+  .cards > *{flex:0 0 calc(50% - (var(--sp-4) / 2));max-width:calc(50% - (var(--sp-4) / 2));}
+  .hero-stats{gap:var(--sp-5);}
+}
+@media (max-width:600px){
+  /* exactly 1 column from 600px down to 360px */
+  :root{--sp-9:56px;--sp-7:36px;--sp-6:24px;}
+  .wrap{padding-left:var(--sp-4);padding-right:var(--sp-4);}
+  h1{font-size:34px;} h2{font-size:27px;} h3{font-size:20px;}
+  .hero-sub,.lead{font-size:17px;}
+  .cards > *{flex:0 0 100%;max-width:100%;}
+  .footer-col{flex:0 0 100%;}
+  .hero-actions .btn{width:100%;}
+  .hero-stats{gap:var(--sp-4);}
+  .hero-stats > div{flex:0 0 calc(50% - var(--sp-4));}
+  .sandbox-body{padding:14px;min-height:240px;}
+  pre.code{font-size:13px;}
+  .footer-bottom{justify-content:flex-start;}
+}
+@media (max-width:420px){
+  h1{font-size:30px;}
+  .brand .brand-sub{display:none;}
+}
+@media (max-width:360px){
+  .wrap{padding-left:14px;padding-right:14px;}
+  h1{font-size:27px;} h2{font-size:24px;}
+  .card{padding:var(--sp-4);}
+  .hero-stats > div{flex:0 0 100%;}
+}
+
+/* ============ MOTION PREFS ============ */
+.reveal{opacity:1;}
+@media (prefers-reduced-motion:no-preference){
+  .js-on .reveal{opacity:0;}
+}
+@media (prefers-reduced-motion:reduce){
+  .site-preview::after{animation:none;opacity:0;}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important;}
+  .reveal{opacity:1 !important;transform:none !important;}
+}
+
+
+/* ============ ANIMATED SLOGAN ============ */
+.slogan{position:relative;margin-top:var(--sp-4);margin-bottom:var(--sp-4);}
+.slogan-line{display:block;}
+.rotator{
+  display:block;position:relative;overflow:hidden;
+  padding-bottom:6px;min-height:1.16em;
+}
+.rot-text{
+  display:inline-block;white-space:nowrap;font-size:.7em;line-height:1.18;
+  background:linear-gradient(100deg,var(--accent) 0%,#9ef7ee 22%,var(--contrast) 48%,#9ef7ee 74%,var(--accent) 100%);
+  background-size:260% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:gradpan 9s linear infinite;
+  filter:drop-shadow(0 0 22px rgba(34,227,211,.18));
+}
+@keyframes gradpan{0%{background-position:0% 50%;}100%{background-position:260% 50%;}}
+.ch{display:inline-block;will-change:transform,opacity;}
+.ch.sp{width:.34em;}
+.slogan-rule{
+  display:block;height:3px;width:120px;margin-top:var(--sp-3);border-radius:3px;
+  background:linear-gradient(90deg,var(--accent),var(--contrast));
+  transform-origin:left center;box-shadow:0 0 18px rgba(34,227,211,.35);
+}
+.slogan-kicker{
+  display:block;margin-top:var(--sp-3);margin-bottom:var(--sp-5);
+  font-family:var(--font-body);font-size:17px;font-weight:600;letter-spacing:.02em;
+  color:var(--text-secondary);
+}
+.slogan-kicker b{color:var(--text-primary);font-weight:700;}
+@media (max-width:1000px){
+  .rot-text{font-size:.78em;}
+}
+@media (max-width:600px){
+  .rot-text{white-space:normal;font-size:.88em;}
+  .rotator{min-height:2.5em;}
+  .slogan-rule{width:88px;}
+  .slogan-kicker{font-size:16px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .rot-text{animation:none;background-position:0 50%;}
+}
+/* ============ SITES SHOWCASE ============ */
+.site-card{display:flex;flex-direction:column;gap:var(--sp-4);padding:0;}
+.site-preview{
+  position:relative;height:230px;overflow:hidden;
+  border-bottom:1px solid var(--border);
+  background:#0a0e13 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 20h40M20 0v40' stroke='%23161d26' stroke-width='1'/%3E%3C/svg%3E");
+  border-radius:var(--radius-l) var(--radius-l) 0 0;
+}
+
+.site-preview::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(100deg,transparent 20%,rgba(34,227,211,.07) 45%,transparent 70%);
+  background-size:300% 100%;animation:shimmer 1.6s linear infinite;
+  transition:opacity 400ms ease;
+}
+.site-preview.is-ready::after{opacity:0;animation:none;}
+@keyframes shimmer{0%{background-position:150% 0;}100%{background-position:-150% 0;}}
+.site-shot{
+  z-index:2;position:absolute;inset:0;width:100%;height:auto;min-height:100%;object-fit:cover;object-position:top center;
+  opacity:0;transition:opacity 400ms ease,transform 6s linear;transform:translateY(0);
+}
+.site-shot.is-loaded{opacity:.85;}
+.site-card:hover .site-shot.is-loaded{opacity:1;transform:translateY(-16%);}
+.site-frame{
+  z-index:2;position:absolute;top:0;left:0;border:0;
+  width:1440px;height:1000px;
+  transform:scale(.26);transform-origin:top left;
+  opacity:0;transition:opacity 500ms ease;pointer-events:none;background:#fff;
+}
+.site-frame.is-visible{opacity:1;}
+.site-badge{
+  position:absolute;top:12px;left:12px;z-index:3;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 11px;border-radius:var(--radius-pill);
+  background:rgba(7,9,12,.82);border:1px solid var(--border-strong);
+  color:var(--text-secondary);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  backdrop-filter:blur(6px);
+}
+.site-hint{
+  position:absolute;right:12px;bottom:12px;z-index:3;
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 13px;border-radius:var(--radius-pill);
+  background:rgba(7,9,12,.82);border:1px solid rgba(34,227,211,.35);
+  color:var(--accent);font-size:13px;font-weight:600;
+  opacity:0;transform:translateY(6px);transition:all var(--transition);backdrop-filter:blur(6px);
+}
+.site-card:hover .site-hint{opacity:1;transform:translateY(0);}
+.site-body{display:flex;flex-direction:column;gap:var(--sp-3);padding:0 var(--sp-5) var(--sp-5);}
+.site-body h3{font-size:21px;}
+.site-url{
+  font-family:ui-monospace,Menlo,monospace;font-size:14px;color:var(--text-muted);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.site-role{display:flex;flex-wrap:wrap;gap:var(--sp-2);}
+.site-actions{display:flex;flex-wrap:wrap;gap:var(--sp-4);margin-top:auto;}
+.sites-note{
+  display:flex;gap:var(--sp-3);align-items:flex-start;
+  padding:var(--sp-4);margin-bottom:var(--sp-6);
+  border:1px dashed var(--border-strong);border-radius:var(--radius-m);
+  background:rgba(34,227,211,.04);color:var(--text-secondary);font-size:15px;
+}
+@media (hover:none){
+  .site-hint{opacity:1;transform:none;}
+  .site-shot.is-loaded{opacity:1;}
+}
+@media (max-width:1000px){ .site-preview{height:210px;} .site-frame{transform:scale(.24);} }
+@media (max-width:600px){ .site-preview{height:220px;} .site-frame{transform:scale(.28);} }
+@media (max-width:360px){ .site-preview{height:190px;} .site-frame{transform:scale(.22);} }
+
+/* ============ PAGINATION ============ */
+.pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--sp-2);margin-top:var(--sp-7);}
+.pager-btn{
+  min-width:44px;min-height:44px;padding:0 14px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border-radius:var(--radius-s);border:1px solid var(--border);
+  background:var(--surface);color:var(--text-secondary);
+  font-family:var(--font-body);font-size:16px;font-weight:600;cursor:pointer;
+  transition:all var(--transition);
+}
+.pager-btn:hover:not(:disabled){color:var(--text-primary);border-color:var(--accent);background:var(--surface-2);transform:translateY(-2px);}
+.pager-btn:active:not(:disabled){transform:translateY(0) scale(.97);}
+.pager-btn[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+.pager-btn:disabled{opacity:.4;cursor:not-allowed;}
+.pager-gap{min-width:24px;text-align:center;color:var(--text-muted);}
+.pager-info{width:100%;text-align:center;color:var(--text-muted);font-size:15px;margin-top:var(--sp-3);}
+@media (max-width:600px){ .pager-btn{padding:0 12px;font-size:15px;} }
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+.skip{position:absolute;left:-9999px;top:0;z-index:300;background:var(--accent);color:var(--accent-ink);padding:12px 18px;border-radius:0 0 var(--radius-s) 0;font-weight:700;}
+.skip:focus{left:0;}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="bg-veil" aria-hidden="true"></div>
+
+<header class="site-header" id="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#home" data-nav aria-label="Jonathan Atillo — home">
+      <svg class="mark" viewBox="0 0 64 64" role="img" aria-hidden="true">
+        <defs>
+          <linearGradient id="jaG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#22e3d3"/><stop offset="100%" stop-color="#ff8a5b"/>
+          </linearGradient>
+        </defs>
+        <rect x="1.5" y="1.5" width="61" height="61" rx="16" fill="#0c1015" stroke="url(#jaG)" stroke-width="2.5"/>
+        <path d="M17 17h17M28 17v20a8 8 0 0 1-8 8h-2" fill="none" stroke="#22e3d3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M36 46l8.5-28L53 46M39.5 37h10" fill="none" stroke="#ff8a5b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="stack">
+        Jonathan Atillo
+        <span class="brand-sub">Front-End Web Dev</span>
+      </span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary">
+      <a class="nav-link is-active" href="#home" data-nav>Home</a>
+      <a class="nav-link" href="#about" data-nav>About</a>
+      <a class="nav-link" href="#projects" data-nav>Projects</a>
+      <a class="nav-link" href="#sites" data-nav>Sites</a>
+      <a class="nav-link" href="#contact" data-nav>Contact</a>
+    </nav>
+
+    <a class="btn btn-primary btn-sm header-cta" href="#contact" data-nav data-magnetic>Hire me</a>
+
+    <button class="burger" id="burger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="drawer">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="drawer-head">
+    <span class="eyebrow">Menu</span>
+    <button class="drawer-close" id="drawerClose" aria-label="Close navigation menu">&times;</button>
+  </div>
+  <a class="nav-link" href="#home" data-nav>Home</a>
+  <a class="nav-link" href="#about" data-nav>About &amp; Experience</a>
+  <a class="nav-link" href="#projects" data-nav>Projects</a>
+  <a class="nav-link" href="#sites" data-nav>Sites I Maintain</a>
+  <a class="nav-link" href="#contact" data-nav>Contact</a>
+  <a class="btn btn-primary btn-block" href="#contact" data-nav>Start a project</a>
+  <div class="drawer-foot">
+    <span class="pill"><span class="dot"></span> Open to new projects</span>
+  </div>
+</aside>
+
+<main id="main">
+
+<!-- ================= HOME ================= -->
+<section class="view is-active" id="view-home" aria-labelledby="home-h">
+  <div class="wrap hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="pill" data-hero="1"><span class="dot"></span> Open to front-end &amp; WordPress work</span>
+        <h1 id="home-h" class="slogan" data-hero="2">
+          <span class="slogan-line" id="sloganLine">I build and maintain</span>
+          <span class="rotator" aria-hidden="true"><span class="rot-text" id="rotText">custom WordPress themes.</span></span>
+          <span class="sr-only">I build and maintain custom WordPress themes, responsive client sites, Figma-to-code builds, and fast, secure websites.</span>
+        </h1>
+        <span class="slogan-rule" data-hero="2b" aria-hidden="true"></span>
+        <span class="slogan-kicker" data-hero="2c"><b>Front-End Web Developer III</b> at Proweaver Inc. · 15+ live client sites · Cebu, Philippines</span>
+        <p class="hero-sub" data-hero="3">I'm Jonathan Atillo — a Front-End Web Developer based in Cebu, Philippines. I build responsive, user-friendly websites and custom WordPress themes with HTML, CSS and JavaScript, turning Figma and PSD layouts into clean, efficient, fully functional sites.</p>
+        <div class="hero-actions" data-hero="4">
+          <a class="btn btn-primary" href="#projects" data-nav data-magnetic>See what I build</a>
+          <a class="btn btn-ghost" href="#contact" data-nav data-magnetic>Get in touch</a>
+        </div>
+        <div class="hero-stats" data-hero="5">
+          <div><div class="stat-num" data-count="3" data-suffix="+">0</div><div class="stat-label">Years at Proweaver</div></div>
+          <div><div class="stat-num" data-count="12" data-suffix="">0</div><div class="stat-label">Core technologies</div></div>
+          <div><div class="stat-num" data-count="100" data-suffix="%">0</div><div class="stat-label">Responsive builds</div></div>
+          <div><div class="stat-num" data-count="24" data-suffix="h">0</div><div class="stat-label">Typical reply time</div></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" data-hero="6">
+        <div class="sandbox" role="group" aria-label="Interactive code sample">
+          <div class="sandbox-bar">
+            <span class="sb-dot r"></span><span class="sb-dot y"></span><span class="sb-dot g"></span>
+            <span class="sandbox-file" id="sbFile">~/projects/theme/index.html</span>
+          </div>
+          <div class="sandbox-tabs" role="tablist" aria-label="Code sample tabs">
+            <button class="sb-tab" role="tab" aria-selected="true" data-sb="markup">index.html</button>
+            <button class="sb-tab" role="tab" aria-selected="false" data-sb="styles">styles.css</button>
+            <button class="sb-tab" role="tab" aria-selected="false" data-sb="wp">functions.php</button>
+          </div>
+          <div class="sandbox-body">
+            <pre class="code" id="sbCode" tabindex="0"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap section" style="padding-top:0;">
+    <div class="sec-head reveal">
+      <span class="eyebrow">What I do</span>
+      <h2>Three things I'm relentless about</h2>
+      <p class="lead">Clean markup, dependable WordPress builds, and websites that stay fast and stable long after handover.</p>
+    </div>
+    <div class="cards cards-3">
+      <article class="card reveal" data-tilt>
+        <h3>Responsive front-end builds</h3>
+        <p class="muted" style="margin-top:8px;">Hand-coded HTML, CSS and JavaScript that holds up on every screen size and browser. Design layouts from Figma or PSD become pixel-accurate, fully functional pages.</p>
+        <div class="tags" style="margin-top:16px;"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span></div>
+      </article>
+      <article class="card reveal" data-tilt>
+        <h3>Custom WordPress</h3>
+        <p class="muted" style="margin-top:8px;">Themes and plugins built around what the client actually needs — not a bloated template. Editable, well-structured, and easy for non-technical teams to run.</p>
+        <div class="tags" style="margin-top:16px;"><span class="tag">WordPress</span><span class="tag">PHP</span><span class="tag">Custom themes</span><span class="tag">Plugins</span></div>
+      </article>
+      <article class="card reveal" data-tilt>
+        <h3>Standards &amp; workflow</h3>
+        <p class="muted" style="margin-top:8px;">I help set development standards and streamline workflows so code stays clean, consistent and quick to hand off between developers.</p>
+        <div class="tags" style="margin-top:16px;"><span class="tag">Git</span><span class="tag">Code standards</span><span class="tag">QA</span><span class="tag">Documentation</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="view" id="view-about" aria-labelledby="about-h">
+  <div class="wrap section">
+    <div class="sec-head reveal">
+      <span class="eyebrow">About</span>
+      <h2 id="about-h">Front-End Web Developer, Cebu</h2>
+      <p class="lead">Front-End Web Developer with extensive experience creating responsive, user-friendly websites and custom WordPress themes. I'm skilled at establishing development standards, optimizing workflows, and keeping code clean and efficient — detail-oriented, results-driven, and comfortable solving complex problems without losing organization or quality.</p>
+    </div>
+
+    <div class="cards" style="margin-bottom:96px;">
+      <article class="card reveal">
+        <h4>How I work</h4>
+        <p class="muted" style="margin-top:10px;">I work from the client's requirements and instructions, build in small reviewable pieces, and test across browsers and devices before anything ships. Modern best practices stay the baseline, not an afterthought.</p>
+      </article>
+      <article class="card reveal">
+        <h4>Who I work with</h4>
+        <p class="muted" style="margin-top:10px;">Agency teams, designers and business owners who need a developer to take a layout or a live site and turn it into something responsive, stable and easy to maintain.</p>
+      </article>
+      <article class="card reveal">
+        <h4>Where I'm based</h4>
+        <p class="muted" style="margin-top:10px;">Cebu, Central Visayas, Philippines (GMT+8). Currently a Front-End Web Developer III at Proweaver Inc., on-site full-time, and comfortable coordinating with teams across US and European hours.</p>
+      </article>
+    </div>
+
+    <div class="sec-head reveal">
+      <span class="eyebrow">Experience</span>
+      <h2>Career timeline</h2>
+    </div>
+
+    <div class="timeline" style="margin-bottom:96px;">
+      <div class="tl-item reveal">
+        <div class="tl-meta">
+          <span class="tl-date">2026 — Present</span>
+          <span class="badge-cat">Current</span>
+        </div>
+        <h3>Front-End Web Developer III</h3>
+        <div class="tl-company">Proweaver Inc. · Full-time · Cebu, Central Visayas, Philippines · On-site</div>
+        <p class="muted" style="margin-top:10px;">Accelerated from Level I straight to Level III — skipping a level — on the strength of consistent output, work ethic and performance reviews.</p>
+        <ul class="tl-list">
+          <li>Develop and customize WordPress themes and plugins tailored to client needs.</li>
+          <li>Optimize websites for performance, SEO and cross-browser compatibility.</li>
+          <li>Maintain and update WordPress websites to ensure security, stability and smooth functionality.</li>
+          <li>Help establish development standards and streamline team workflows for cleaner, more consistent code.</li>
+          <li>Collaborate with clients and teams to deliver high-quality, user-friendly web solutions.</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-meta">
+          <span class="tl-date">Jul 2023 — 2025</span>
+        </div>
+        <h3>Front-End Web Developer I</h3>
+        <div class="tl-company">Proweaver Inc. · Full-time · Cebu, Central Visayas, Philippines · On-site</div>
+        <ul class="tl-list">
+          <li>Build and customize responsive web pages using HTML, CSS and JavaScript.</li>
+          <li>Convert design layouts (Figma, PSD and similar) into fully functional websites.</li>
+          <li>Modify and update client websites based on specific requirements and instructions.</li>
+          <li>Support ongoing WordPress site updates, fixes and content changes across client accounts.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec-head reveal">
+      <span class="eyebrow">Skills matrix</span>
+      <h2>The toolkit</h2>
+    </div>
+    <div class="cards">
+      <article class="card skill-group reveal">
+        <h4><span>01</span> Core languages</h4>
+        <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">PHP</span></div>
+      </article>
+      <article class="card skill-group reveal">
+        <h4><span>02</span> Libraries &amp; frameworks</h4>
+        <div class="tags"><span class="tag">jQuery</span><span class="tag">Bootstrap</span><span class="tag">Tailwind CSS</span></div>
+      </article>
+      <article class="card skill-group reveal">
+        <h4><span>03</span> CMS</h4>
+        <div class="tags"><span class="tag">WordPress</span><span class="tag">Custom themes</span><span class="tag">Plugin customization</span></div>
+      </article>
+      <article class="card skill-group reveal">
+        <h4><span>04</span> Tools &amp; workflow</h4>
+        <div class="tags"><span class="tag">Git</span><span class="tag">phpMyAdmin</span><span class="tag">Figma / PSD handoff</span></div>
+      </article>
+      <article class="card skill-group reveal">
+        <h4><span>05</span> Front-end practice</h4>
+        <div class="tags"><span class="tag">Responsive design</span><span class="tag">Cross-browser QA</span><span class="tag">Performance</span><span class="tag">On-page SEO</span></div>
+      </article>
+      <article class="card skill-group reveal">
+        <h4><span>06</span> Ways of working</h4>
+        <div class="tags"><span class="tag">Development standards</span><span class="tag">Workflow optimization</span><span class="tag">Client collaboration</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="view" id="view-projects" aria-labelledby="proj-h">
+  <div class="wrap section">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Selected work</span>
+      <h2 id="proj-h">What I build</h2>
+      <p class="lead">Most of my work is client websites delivered through Proweaver Inc., so live URLs are shared on request. Here's the kind of work I take on day to day.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter work by category">
+      <button class="filter" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter" data-filter="frontend" aria-pressed="false">Front-End</button>
+      <button class="filter" data-filter="wordpress" aria-pressed="false">WordPress</button>
+      <button class="filter" data-filter="optimization" aria-pressed="false">Optimization</button>
+      <button class="filter" data-filter="maintenance" aria-pressed="false">Maintenance</button>
+    </div>
+
+    <div class="cards" id="projectGrid">
+      <article class="card project reveal" data-cat="wordpress frontend" data-tilt>
+        <div class="project-top"><span class="badge-cat">WordPress</span><span class="project-year">Ongoing</span></div>
+        <div><h3>Custom WordPress Themes</h3><p>Themes built from scratch to match a client's design exactly, with editable sections and a structure the client's team can manage without a developer.</p></div>
+        <div class="metrics"><div><div class="metric-num">Custom</div><div class="metric-label">Theme build</div></div><div><div class="metric-num">PHP</div><div class="metric-label">Template layer</div></div><div><div class="metric-num">Editable</div><div class="metric-label">Content blocks</div></div></div>
+        <div class="tags"><span class="tag">WordPress</span><span class="tag">PHP</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span></div>
+        <div class="project-links">
+          <a class="ilink" href="#contact" data-nav><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg> Request samples</a>
+        </div>
+      </article>
+
+      <article class="card project reveal" data-cat="frontend" data-tilt>
+        <div class="project-top"><span class="badge-cat">Front-End</span><span class="project-year">Ongoing</span></div>
+        <div><h3>Figma &amp; PSD to Responsive Build</h3><p>Design layouts converted into fully functional, hand-coded pages — accurate spacing and type, working interactions, and behavior that holds from desktop down to small phones.</p></div>
+        <div class="metrics"><div><div class="metric-num">Figma</div><div class="metric-label">Source layout</div></div><div><div class="metric-num">PSD</div><div class="metric-label">Source layout</div></div><div><div class="metric-num">Pixel</div><div class="metric-label">Accurate build</div></div></div>
+        <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span><span class="tag">Tailwind CSS</span></div>
+        <div class="project-links">
+          <a class="ilink" href="#contact" data-nav><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg> Request samples</a>
+        </div>
+      </article>
+
+      <article class="card project reveal" data-cat="wordpress" data-tilt>
+        <div class="project-top"><span class="badge-cat">WordPress</span><span class="project-year">Ongoing</span></div>
+        <div><h3>Plugin Customization</h3><p>Existing plugins extended or adjusted to fit real client requirements, plus small custom plugins where an off-the-shelf option would add unnecessary weight.</p></div>
+        <div class="metrics"><div><div class="metric-num">PHP</div><div class="metric-label">Core language</div></div><div><div class="metric-num">Hooks</div><div class="metric-label">Filters &amp; actions</div></div><div><div class="metric-num">Lean</div><div class="metric-label">No bloat</div></div></div>
+        <div class="tags"><span class="tag">WordPress</span><span class="tag">PHP</span><span class="tag">jQuery</span><span class="tag">phpMyAdmin</span></div>
+        <div class="project-links">
+          <a class="ilink" href="#contact" data-nav><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg> Request samples</a>
+        </div>
+      </article>
+
+      <article class="card project reveal" data-cat="optimization frontend" data-tilt>
+        <div class="project-top"><span class="badge-cat">Optimization</span><span class="project-year">Ongoing</span></div>
+        <div><h3>Performance &amp; SEO Tuning</h3><p>Websites tuned for faster loads and cleaner on-page SEO: lighter assets, sensible markup structure, and consistent behavior across browsers.</p></div>
+        <div class="metrics"><div><div class="metric-num">Speed</div><div class="metric-label">Load times</div></div><div><div class="metric-num">SEO</div><div class="metric-label">On-page</div></div><div><div class="metric-num">Cross</div><div class="metric-label">Browser QA</div></div></div>
+        <div class="tags"><span class="tag">Performance</span><span class="tag">On-page SEO</span><span class="tag">Cross-browser</span><span class="tag">CSS3</span></div>
+        <div class="project-links">
+          <a class="ilink" href="#contact" data-nav><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg> Request samples</a>
+        </div>
+      </article>
+
+      <article class="card project reveal" data-cat="maintenance wordpress" data-tilt>
+        <div class="project-top"><span class="badge-cat">Maintenance</span><span class="project-year">Ongoing</span></div>
+        <div><h3>Site Maintenance &amp; Security</h3><p>Ongoing WordPress upkeep — core, theme and plugin updates, security checks, and fixes that keep live client sites stable and running smoothly.</p></div>
+        <div class="metrics"><div><div class="metric-num">Updates</div><div class="metric-label">Core &amp; plugins</div></div><div><div class="metric-num">Secure</div><div class="metric-label">Hardening</div></div><div><div class="metric-num">Stable</div><div class="metric-label">Uptime</div></div></div>
+        <div class="tags"><span class="tag">WordPress</span><span class="tag">PHP</span><span class="tag">Git</span><span class="tag">phpMyAdmin</span></div>
+        <div class="project-links">
+          <a class="ilink" href="#contact" data-nav><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg> Request samples</a>
+        </div>
+      </article>
+
+      <article class="card project reveal" data-cat="frontend maintenance" data-tilt>
+        <div class="project-top"><span class="badge-cat">Front-End</span><span class="project-year">Ongoing</span></div>
+        <div><h3>Client Site Updates</h3><p>Day-to-day modifications to existing client websites: new sections, layout changes, content updates and bug fixes, delivered to spec and on schedule.</p></div>
+        <div class="metrics"><div><div class="metric-num">Spec</div><div class="metric-label">Built to brief</div></div><div><div class="metric-num">Fast</div><div class="metric-label">Turnaround</div></div><div><div class="metric-num">Clean</div><div class="metric-label">Handover</div></div></div>
+        <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">jQuery</span><span class="tag">WordPress</span></div>
+        <div class="project-links">
+          <a class="ilink" href="#contact" data-nav><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg> Request samples</a>
+        </div>
+      </article>
+
+    </div>
+    <p class="muted reveal" id="emptyState" style="display:none;margin-top:24px;">No work in this category yet — try another filter.</p>
+  </div>
+</section>
+
+<!-- ================= SITES ================= -->
+<section class="view" id="view-sites" aria-labelledby="sites-h">
+  <div class="wrap section">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Sites</span>
+      <h2 id="sites-h">Websites I build &amp; maintain</h2>
+      <p class="lead">A selection of live client websites I've built, customized or keep running — grouped by the nature of each business. Previews are generated ahead of time, so hovering a card loads the live site almost instantly. Click through to open it in a new tab.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter sites by industry" id="siteFilters"></div>
+
+    <div class="cards" id="sitesGrid"></div>
+    <nav class="pager" id="sitesPager" aria-label="Sites pagination"></nav>
+    <p class="pager-info" id="sitesInfo"></p>
+    <p class="muted reveal" id="sitesEmpty" style="display:none;margin-top:24px;">No sites in this category yet — try another filter.</p>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="view" id="view-contact" aria-labelledby="contact-h">
+  <div class="wrap section">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Contact</span>
+      <h2 id="contact-h">Let's build something</h2>
+      <p class="lead">Open to front-end and WordPress work. Send a few details about the project and I'll get back to you — usually within 24 hours.</p>
+    </div>
+
+    <div class="contact-layout">
+      <div class="contact-form-wrap">
+        <form class="card reveal" id="contactForm" novalidate>
+          <div class="field">
+            <label for="cf-name">Name</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="Your name" required aria-describedby="err-name" />
+            <span class="err" id="err-name">Please enter your name.</span>
+          </div>
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required aria-describedby="err-email" />
+            <span class="err" id="err-email">Please enter a valid email address.</span>
+          </div>
+          <div class="field">
+            <label for="cf-type">Project type</label>
+            <select id="cf-type" name="type">
+              <option>Custom WordPress theme</option>
+              <option>Figma / PSD to responsive build</option>
+              <option>Website updates &amp; maintenance</option>
+              <option>Performance &amp; SEO optimization</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cf-msg">Message</label>
+            <textarea id="cf-msg" name="message" placeholder="A few lines about the website, timeline and what you need done." required aria-describedby="err-msg"></textarea>
+            <span class="err" id="err-msg">Please add at least 20 characters so I can reply usefully.</span>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit" data-magnetic>Send message</button>
+          <p class="muted" style="margin-top:14px;font-size:14px;">This form validates in the browser and doesn't send yet — connect it to Formspree, EmailJS or your own endpoint, or just email me directly.</p>
+        </form>
+      </div>
+
+      <aside class="contact-aside">
+        <div class="card reveal">
+          <h4 style="margin-bottom:8px;">Direct channels</h4>
+          <div class="contact-line">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></span>
+            <a href="mailto:nathanatillo@gmail.com">nathanatillo@gmail.com</a>
+          </div>
+          <div class="contact-line">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></span>
+            <a href="https://www.linkedin.com/in/jonathanatillo" rel="noopener">LinkedIn — Jonathan Atillo</a>
+          </div>
+          <div class="contact-line">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.4-7-10a7 7 0 1 1 14 0c0 5.6-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg></span>
+            <span class="muted">Cebu, Central Visayas, Philippines</span>
+          </div>
+          <div class="contact-line">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></svg></span>
+            <a href="#contact" download>Download résumé (PDF)</a>
+          </div>
+        </div>
+
+        <div class="card reveal" style="margin-top:24px;">
+          <span class="pill"><span class="dot"></span> Open to new projects</span>
+          <p class="muted" style="margin-top:14px;">Based in Cebu, Philippines (GMT+8). Currently full-time at Proweaver Inc. and available for additional front-end and WordPress work.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="#home" data-nav aria-label="Jonathan Atillo — home">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="61" height="61" rx="16" fill="#0c1015" stroke="url(#jaG)" stroke-width="2.5"/>
+            <path d="M17 17h17M28 17v20a8 8 0 0 1-8 8h-2" fill="none" stroke="#22e3d3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M36 46l8.5-28L53 46M39.5 37h10" fill="none" stroke="#ff8a5b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Jonathan Atillo</span>
+        </a>
+        <p class="muted" style="margin-top:14px;max-width:340px;">Front-End Web Developer in Cebu, Philippines. Responsive websites, custom WordPress themes, and clean, maintainable code.</p>
+      </div>
+      <nav class="footer-col" aria-label="Footer navigation">
+        <h4>Navigate</h4>
+        <ul class="stack">
+          <li><a href="#home" data-nav>Home</a></li>
+          <li><a href="#about" data-nav>About</a></li>
+          <li><a href="#projects" data-nav>Projects</a></li>
+          <li><a href="#sites" data-nav>Sites</a></li>
+          <li><a href="#contact" data-nav>Contact</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>Elsewhere</h4>
+        <ul class="stack">
+          <li><a href="https://www.linkedin.com/in/jonathanatillo" rel="noopener">LinkedIn</a></li>
+          <li><a href="mailto:nathanatillo@gmail.com">Email</a></li>
+          <li><a href="#contact" download>Résumé</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Status</h4>
+        <span class="pill"><span class="dot"></span> Open to work</span>
+        <p class="muted" style="margin-top:12px;font-size:15px;">Cebu, Central Visayas, PH · GMT+8</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> Jonathan Atillo. All rights reserved.</span>
+      <span>Hand-coded with HTML, CSS, vanilla JavaScript and GSAP.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="ok"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m20 6-11 11-5-5"/></svg></span>
+  <span id="toastMsg">Message sent — I'll reply within 24 hours.</span>
+</div>
+<script>
+(function () {
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.documentElement.classList.add("js-on");
+  document.body.classList.add("js-on");
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* ---------------- Interactive particle constellation canvas ---------------- */
+  (function canvasEngine() {
+    var canvas = document.getElementById("bg-canvas");
+    if (!canvas || reduced) { if (canvas) canvas.style.display = "none"; return; }
+    var ctx = canvas.getContext("2d", { alpha: true });
+    var dpr = 1, w = 0, h = 0, nodes = [], rafId = null, running = true;
+    var pointer = { x: -9999, y: -9999, px: -9999, py: -9999, v: 0, active: false };
+
+    function density() {
+      var area = w * h;
+      return Math.max(28, Math.min(120, Math.round(area / 16000)));
+    }
+    function makeNodes() {
+      nodes = [];
+      var n = density();
+      for (var i = 0; i < n; i++) {
+        nodes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: (Math.random() - 0.5) * 0.28,
+          r: Math.random() * 1.6 + 0.8
+        });
+      }
+    }
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      makeNodes();
+    }
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      var linkDist = w < 700 ? 110 : 150;
+      var repel = 130;
+      var speedGlow = Math.min(pointer.v / 26, 1);
+
+      if (pointer.active) {
+        var g = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 240);
+        g.addColorStop(0, "rgba(34,227,211," + (0.06 + speedGlow * 0.07).toFixed(3) + ")");
+        g.addColorStop(1, "rgba(34,227,211,0)");
+        ctx.fillStyle = g;
+        ctx.fillRect(pointer.x - 240, pointer.y - 240, 480, 480);
+      }
+
+      for (var i = 0; i < nodes.length; i++) {
+        var p = nodes[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < -20) p.x = w + 20; if (p.x > w + 20) p.x = -20;
+        if (p.y < -20) p.y = h + 20; if (p.y > h + 20) p.y = -20;
+
+        if (pointer.active) {
+          var dx = p.x - pointer.x, dy = p.y - pointer.y;
+          var d = Math.sqrt(dx * dx + dy * dy);
+          if (d < repel && d > 0.01) {
+            var force = (1 - d / repel) * (0.9 + speedGlow * 1.6);
+            p.x += (dx / d) * force;
+            p.y += (dy / d) * force;
+          }
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(150,214,214,0.55)";
+        ctx.fill();
+
+        for (var j = i + 1; j < nodes.length; j++) {
+          var q = nodes[j];
+          var ax = p.x - q.x, ay = p.y - q.y;
+          var dist = Math.sqrt(ax * ax + ay * ay);
+          if (dist < linkDist) {
+            var alpha = (1 - dist / linkDist) * 0.3;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = "rgba(34,227,211," + alpha.toFixed(3) + ")";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      pointer.v *= 0.92;
+      rafId = requestAnimationFrame(draw);
+    }
+    function onPointer(e) {
+      var t = e.touches ? e.touches[0] : e;
+      if (!t) return;
+      if (pointer.px > -9000) {
+        var dx = t.clientX - pointer.px, dy = t.clientY - pointer.py;
+        pointer.v = Math.min(Math.sqrt(dx * dx + dy * dy), 60);
+      }
+      pointer.px = t.clientX; pointer.py = t.clientY;
+      pointer.x = t.clientX; pointer.y = t.clientY;
+      pointer.active = true;
+    }
+    function stop() { if (rafId) cancelAnimationFrame(rafId); rafId = null; running = false; }
+    function start() { if (!running) { running = true; draw(); } }
+
+    var resizeTimer = null;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resize, 120);
+    }, { passive: true });
+    window.addEventListener("mousemove", onPointer, { passive: true });
+    window.addEventListener("touchmove", onPointer, { passive: true });
+    window.addEventListener("mouseleave", function () { pointer.active = false; pointer.x = -9999; pointer.y = -9999; });
+    document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
+    window.addEventListener("pagehide", stop);
+
+    resize();
+    draw();
+  })();
+
+  /* ---------------- Hash routing ---------------- */
+  var VIEWS = ["home", "about", "projects", "sites", "contact"];
+  var TITLES = {
+    home: "Jonathan Atillo — Front-End Web Developer",
+    about: "About & Experience — Jonathan Atillo",
+    projects: "What I Build — Jonathan Atillo",
+    sites: "Sites I Build & Maintain — Jonathan Atillo",
+    contact: "Contact — Jonathan Atillo"
+  };
+  var current = null;
+
+  function routeName() {
+    var h = (location.hash || "#home").replace("#", "").split("?")[0];
+    return VIEWS.indexOf(h) > -1 ? h : "home";
+  }
+  function setActiveNav(name) {
+    document.querySelectorAll(".nav-link").forEach(function (a) {
+      var on = a.getAttribute("href") === "#" + name;
+      a.classList.toggle("is-active", on);
+      if (on) { a.setAttribute("aria-current", "page"); } else { a.removeAttribute("aria-current"); }
+    });
+  }
+  function showView(name, animate) {
+    if (name === current) return;
+    var next = document.getElementById("view-" + name);
+    var prev = current ? document.getElementById("view-" + current) : null;
+    if (!next) return;
+
+    var finish = function () {
+      document.querySelectorAll(".view.is-active").forEach(function (v) { if (v !== next) v.classList.remove("is-active"); });
+      next.classList.add("is-active");
+      document.title = TITLES[name];
+      setActiveNav(name);
+      window.scrollTo(0, 0);
+      current = name;
+      if (window.gsap && !reduced && animate) {
+        window.gsap.fromTo(next, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power2.out", clearProps: "transform" });
+      }
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+      if (name === "home") runHero();
+      bindReveals();
+    };
+
+    if (prev && window.gsap && !reduced && animate) {
+      window.gsap.to(prev, { autoAlpha: 0, y: -16, duration: 0.28, ease: "power2.in", onComplete: function () {
+        window.gsap.set(prev, { clearProps: "all" });
+        finish();
+      }});
+    } else {
+      finish();
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a[data-nav]");
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (href.charAt(0) !== "#") return;
+    e.preventDefault();
+    closeDrawer();
+    if (location.hash === href) { showView(href.slice(1), true); }
+    else { location.hash = href; }
+  });
+  window.addEventListener("hashchange", function () { showView(routeName(), true); });
+
+  /* ---------------- Mobile drawer ---------------- */
+  var burger = document.getElementById("burger");
+  var drawer = document.getElementById("drawer");
+  var scrim = document.getElementById("scrim");
+  var drawerClose = document.getElementById("drawerClose");
+  var lastFocus = null;
+
+  function openDrawer() {
+    lastFocus = document.activeElement;
+    drawer.classList.add("is-open");
+    scrim.classList.add("is-open");
+    burger.setAttribute("aria-expanded", "true");
+    burger.setAttribute("aria-label", "Close navigation menu");
+    document.body.style.overflow = "hidden";
+    drawerClose.focus();
+    document.addEventListener("keydown", trap);
+  }
+  function closeDrawer() {
+    if (!drawer.classList.contains("is-open")) return;
+    drawer.classList.remove("is-open");
+    scrim.classList.remove("is-open");
+    burger.setAttribute("aria-expanded", "false");
+    burger.setAttribute("aria-label", "Open navigation menu");
+    document.body.style.overflow = "";
+    document.removeEventListener("keydown", trap);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function trap(e) {
+    if (e.key === "Escape") { e.preventDefault(); closeDrawer(); return; }
+    if (e.key !== "Tab") return;
+    var f = drawer.querySelectorAll("a[href], button:not([disabled])");
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+  burger.addEventListener("click", function () {
+    drawer.classList.contains("is-open") ? closeDrawer() : openDrawer();
+  });
+  drawerClose.addEventListener("click", closeDrawer);
+  scrim.addEventListener("click", closeDrawer);
+  window.addEventListener("resize", function () { if (window.innerWidth > 1000) closeDrawer(); }, { passive: true });
+
+  /* ---------------- Sticky header state ---------------- */
+  var header = document.getElementById("header");
+  window.addEventListener("scroll", function () {
+    header.classList.toggle("is-stuck", window.scrollY > 8);
+  }, { passive: true });
+
+  /* ---------------- Code sandbox ---------------- */
+  var SAMPLES = {
+    markup: {
+      file: "~/projects/theme/index.html",
+      html:
+'<span class="c-com">&lt;!-- Semantic, accessible, responsive by default --&gt;</span>\n' +
+'&lt;<span class="c-tag">section</span> <span class="c-key">class</span>=<span class="c-str">"services"</span> <span class="c-key">aria-labelledby</span>=<span class="c-str">"svc-h"</span>&gt;\n' +
+'  &lt;<span class="c-tag">h2</span> <span class="c-key">id</span>=<span class="c-str">"svc-h"</span>&gt;What we do&lt;/<span class="c-tag">h2</span>&gt;\n\n' +
+'  &lt;<span class="c-tag">div</span> <span class="c-key">class</span>=<span class="c-str">"services__grid"</span>&gt;\n' +
+'    &lt;<span class="c-tag">article</span> <span class="c-key">class</span>=<span class="c-str">"card"</span>&gt;\n' +
+'      &lt;<span class="c-tag">h3</span>&gt;Custom WordPress&lt;/<span class="c-tag">h3</span>&gt;\n' +
+'      &lt;<span class="c-tag">p</span>&gt;Themes built to the design, not a template.&lt;/<span class="c-tag">p</span>&gt;\n' +
+'    &lt;/<span class="c-tag">article</span>&gt;\n' +
+'  &lt;/<span class="c-tag">div</span>&gt;\n' +
+'&lt;/<span class="c-tag">section</span>&gt;\n\n' +
+'<span class="c-com">&lt;!-- Figma / PSD in, working markup out --&gt;</span>'
+    },
+    styles: {
+      file: "~/projects/theme/assets/styles.css",
+      html:
+'<span class="c-com">/* Tokens first, then components. No magic numbers. */</span>\n' +
+'<span class="c-tag">:root</span> {\n' +
+'  <span class="c-key">--brand</span>:      <span class="c-str">#22e3d3</span>;\n' +
+'  <span class="c-key">--ink</span>:        <span class="c-str">#11161d</span>;\n' +
+'  <span class="c-key">--space</span>:      <span class="c-num">24px</span>;\n' +
+'  <span class="c-key">--radius</span>:     <span class="c-num">14px</span>;\n' +
+'  <span class="c-key">--transition</span>: <span class="c-num">220ms</span> ease;\n' +
+'}\n\n' +
+'<span class="c-tag">.services__grid</span> {\n' +
+'  <span class="c-key">display</span>: flex;\n' +
+'  <span class="c-key">flex-wrap</span>: wrap;\n' +
+'  <span class="c-key">gap</span>: <span class="c-fn">var</span>(--space);\n' +
+'}\n\n' +
+'<span class="c-com">/* Cross-browser checked. Mobile down to 360px. */</span>'
+    },
+    wp: {
+      file: "~/projects/theme/functions.php",
+      html:
+'<span class="c-key">&lt;?php</span>\n' +
+'<span class="c-com">// Clean enqueue, versioned, no duplicate loads</span>\n\n' +
+'<span class="c-fn">add_action</span>( <span class="c-str">\'wp_enqueue_scripts\'</span>, <span class="c-key">function</span> () {\n' +
+'  <span class="c-fn">wp_enqueue_style</span>(\n' +
+'    <span class="c-str">\'theme-main\'</span>,\n' +
+'    <span class="c-fn">get_stylesheet_uri</span>(),\n' +
+'    [],\n' +
+'    <span class="c-fn">wp_get_theme</span>()-&gt;<span class="c-fn">get</span>( <span class="c-str">\'Version\'</span> )\n' +
+'  );\n' +
+'} );\n\n' +
+'<span class="c-fn">add_theme_support</span>( <span class="c-str">\'post-thumbnails\'</span> );\n' +
+'<span class="c-fn">add_theme_support</span>( <span class="c-str">\'html5\'</span>, [ <span class="c-str">\'search-form\'</span>, <span class="c-str">\'nav-menu\'</span> ] );\n\n' +
+'<span class="c-com">// Editable sections so clients can self-manage</span>'
+    }
+  };
+  var sbCode = document.getElementById("sbCode");
+  var sbFile = document.getElementById("sbFile");
+  function setSample(key) {
+    var s = SAMPLES[key];
+    if (!s) return;
+    sbCode.innerHTML = s.html;
+    sbFile.textContent = s.file;
+    if (window.gsap && !reduced) {
+      window.gsap.fromTo(sbCode, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "power2.out" });
+    }
+  }
+  document.querySelectorAll(".sb-tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      document.querySelectorAll(".sb-tab").forEach(function (t) { t.setAttribute("aria-selected", "false"); });
+      tab.setAttribute("aria-selected", "true");
+      setSample(tab.dataset.sb);
+    });
+  });
+  setSample("markup");
+
+  /* ---------------- Project filters ---------------- */
+  var grid = document.getElementById("projectGrid");
+  var emptyState = document.getElementById("emptyState");
+  document.querySelectorAll(".filter").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var f = btn.dataset.filter;
+      document.querySelectorAll(".filter").forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+      var shown = 0;
+      grid.querySelectorAll(".project").forEach(function (card) {
+        var match = f === "all" || (card.dataset.cat || "").split(" ").indexOf(f) > -1;
+        if (match) {
+          shown++;
+          card.style.display = "";
+          if (window.gsap && !reduced) {
+            window.gsap.fromTo(card, { autoAlpha: 0, y: 22, scale: 0.98 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.42, ease: "power2.out", clearProps: "transform" });
+          }
+        } else {
+          if (window.gsap && !reduced) {
+            window.gsap.to(card, { autoAlpha: 0, y: 10, duration: 0.2, ease: "power1.in", onComplete: function () { card.style.display = "none"; } });
+          } else { card.style.display = "none"; }
+        }
+      });
+      emptyState.style.display = shown ? "none" : "block";
+    });
+  });
+
+
+  /* ---------------- Sites showcase (hover = live preview, 6 per page) ----------
+     EDIT THIS LIST: name, url, cat (industry key below), role and tags.
+     Industry keys: healthcare | therapy | homecare | mentalhealth | wellness |
+                    education | nonprofit | retail | business                      */
+  var CATEGORIES = [
+    { key: "all",          label: "All" },
+    { key: "healthcare",   label: "Healthcare" },
+    { key: "therapy",      label: "Therapy" },
+    { key: "homecare",     label: "Home & Senior Care" },
+    { key: "mentalhealth", label: "Mental Health" },
+    { key: "wellness",     label: "Wellness" },
+    { key: "education",    label: "Education" },
+    { key: "nonprofit",    label: "Nonprofit" },
+    { key: "retail",       label: "Retail & Wholesale" },
+    { key: "business",     label: "Business" }
+  ];
+
+  var SITES = [
+    { name: "ZashCare MD",                 url: "https://www.zashcaremd.com/",              cat: "healthcare",   role: "Primary care medical practice site — build, updates and maintenance",        tags: ["WordPress", "HTML5", "CSS3"] },
+    { name: "Apex Heart and Vascular",     url: "https://www.apexheartandvascular.com/",    cat: "healthcare",   role: "Cardiovascular clinic site with service pages and provider profiles",        tags: ["WordPress", "PHP", "JavaScript"] },
+    { name: "Joy Filled ABA",              url: "https://joyfilledaba.com/",                cat: "therapy",      role: "ABA therapy provider — responsive build and ongoing content updates",        tags: ["WordPress", "CSS3", "jQuery"] },
+    { name: "Reliant Children's Therapy",  url: "https://reliantchildrentherapy.com/",      cat: "therapy",      role: "Pediatric therapy clinic site with program and intake pages",                tags: ["WordPress", "HTML5", "CSS3"] },
+    { name: "Grace Mental Health",         url: "https://www.gracementalhealth.org/",       cat: "mentalhealth", role: "Behavioral health practice — responsive pages and site maintenance",         tags: ["WordPress", "CSS3", "JavaScript"] },
+    { name: "Shine Home Health Care",      url: "https://www.shinehhc.com/",                cat: "homecare",     role: "Home health agency site — layout build and ongoing upkeep",                  tags: ["WordPress", "Bootstrap", "jQuery"] },
+    { name: "My Amazing Love NC",          url: "https://www.myamazinglovenc.com/",         cat: "homecare",     role: "In-home care services site with service area and referral pages",            tags: ["WordPress", "HTML5", "CSS3"] },
+    { name: "Friends Place Home",          url: "https://www.friendsplacehome.com/",        cat: "homecare",     role: "Residential care home — responsive build and content management",            tags: ["WordPress", "CSS3", "jQuery"] },
+    { name: "Care for Parents",            url: "http://www.careforparents.net/",           cat: "homecare",     role: "Senior care services site — updates, fixes and maintenance",                 tags: ["WordPress", "PHP", "phpMyAdmin"] },
+    { name: "ITS Hydration",               url: "https://www.itshydration.com/",            cat: "wellness",     role: "IV hydration and wellness brand — responsive marketing pages",               tags: ["WordPress", "Tailwind CSS", "JavaScript"] },
+    { name: "Novak Health and Wellness",   url: "https://www.novakhealthandwellness.com/",  cat: "wellness",     role: "Wellness practice site — theme customization and maintenance",               tags: ["WordPress", "CSS3", "jQuery"] },
+    { name: "Colorado CNA School",         url: "https://www.coloradocnaschool.com/",       cat: "education",    role: "CNA training school — course listings, schedules and enrollment pages",      tags: ["WordPress", "Bootstrap", "PHP"] },
+    { name: "HMWM Foundation",             url: "https://www.hmwmfoundation.org/",          cat: "nonprofit",    role: "Nonprofit foundation site — programs, donations and ongoing updates",        tags: ["WordPress", "HTML5", "CSS3"] },
+    { name: "Mocha Wholesale",             url: "https://www.mochawholesale.com/",          cat: "retail",       role: "Wholesale supplier site — product pages and responsive layout work",         tags: ["WordPress", "CSS3", "JavaScript"] },
+    { name: "Kahariana",                   url: "https://www.kahariana.com/",               cat: "business",     role: "Brand website — custom front-end build and maintenance",                     tags: ["HTML5", "CSS3", "JavaScript"] }
+  ];
+
+  var PER_PAGE = 6;
+  var siteState = { filter: "all", page: 1 };
+
+  /* Screenshots: a local file (site.shot) is instant; otherwise mShots generates one.
+     w=600 renders noticeably faster than w=900 and still looks sharp at card size. */
+  function shotUrl(site) {
+    if (site.shot) return site.shot;
+    return "https://s.wordpress.com/mshots/v1/" + encodeURIComponent(site.url) + "?w=600";
+  }
+
+  /* Warm the screenshot service the moment the Sites page opens, so images for
+     pages 2+ are already generated and cached by the time the user gets there. */
+  var warmed = {};
+  function warmShots(list) {
+    list.forEach(function (site, i) {
+      if (site.shot || warmed[site.url]) return;
+      warmed[site.url] = true;
+      setTimeout(function () {
+        var img = new Image();
+        if ("fetchPriority" in img) img.fetchPriority = "low";
+        img.decoding = "async";
+        img.src = shotUrl(site);
+      }, i * 120);
+    });
+  }
+
+  /* Open a connection to the target host early so the live iframe starts instantly. */
+  var preconnected = {};
+  function preconnect(url) {
+    var origin;
+    try { origin = new URL(url).origin; } catch (e) { return; }
+    if (preconnected[origin]) return;
+    preconnected[origin] = true;
+    ["preconnect", "dns-prefetch"].forEach(function (rel) {
+      var l = document.createElement("link");
+      l.rel = rel; l.href = origin; l.crossOrigin = "anonymous";
+      document.head.appendChild(l);
+    });
+  }
+  function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return u; } }
+  function catLabel(key) {
+    for (var i = 0; i < CATEGORIES.length; i++) { if (CATEGORIES[i].key === key) return CATEGORIES[i].label; }
+    return "Website";
+  }
+  function filteredSites() {
+    return siteState.filter === "all" ? SITES.slice() : SITES.filter(function (s) { return s.cat === siteState.filter; });
+  }
+
+  var sitesGrid = document.getElementById("sitesGrid");
+  var sitesPager = document.getElementById("sitesPager");
+  var sitesInfo = document.getElementById("sitesInfo");
+  var sitesEmpty = document.getElementById("sitesEmpty");
+  var siteFilters = document.getElementById("siteFilters");
+
+  function buildFilters() {
+    if (!siteFilters) return;
+    var used = {};
+    SITES.forEach(function (s) { used[s.cat] = (used[s.cat] || 0) + 1; });
+    siteFilters.innerHTML = CATEGORIES.filter(function (c) { return c.key === "all" || used[c.key]; })
+      .map(function (c) {
+        var n = c.key === "all" ? SITES.length : used[c.key];
+        return '<button class="site-filter" data-sfilter="' + c.key + '" aria-pressed="' + (c.key === "all") + '">' +
+               c.label + ' <span class="muted" style="margin-left:6px;font-weight:500;">' + n + '</span></button>';
+      }).join("");
+    siteFilters.querySelectorAll(".site-filter").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        siteFilters.querySelectorAll(".site-filter").forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+        siteState.filter = btn.dataset.sfilter;
+        siteState.page = 1;
+        renderSites(true);
+      });
+    });
+  }
+
+  function siteCard(site) {
+    var card = document.createElement("article");
+    card.className = "card site-card reveal";
+    card.setAttribute("data-tilt", "");
+    card.innerHTML =
+      '<div class="site-preview">' +
+        '<span class="site-badge">' + catLabel(site.cat) + '</span>' +
+        '<img class="site-shot" alt="Screenshot preview of ' + site.name + '" loading="lazy" decoding="async" data-shot="' + shotUrl(site) + '" />' +
+        '<iframe class="site-frame" title="Live preview of ' + site.name + '" loading="lazy" tabindex="-1" aria-hidden="true" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin" data-src="' + site.url + '"></iframe>' +
+        '<span class="site-hint">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>' +
+          'Live preview' +
+        '</span>' +
+      '</div>' +
+      '<div class="site-body">' +
+        '<div><h3>' + site.name + '</h3><div class="site-url">' + hostOf(site.url) + '</div></div>' +
+        '<p class="muted" style="font-size:15px;">' + site.role + '</p>' +
+        '<div class="site-role">' + site.tags.map(function (t) { return '<span class="tag">' + t + '</span>'; }).join("") + '</div>' +
+        '<div class="site-actions">' +
+          '<a class="ilink" href="' + site.url + '" target="_blank" rel="noopener noreferrer">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg> Visit site' +
+          '</a>' +
+        '</div>' +
+      '</div>';
+    wirePreview(card, site);
+    return card;
+  }
+
+  function renderPager(total, pages) {
+    if (!sitesPager) return;
+    sitesPager.innerHTML = "";
+    if (pages <= 1) { sitesInfo.textContent = total ? "Showing all " + total + " site" + (total === 1 ? "" : "s") : ""; return; }
+
+    function btn(label, page, opts) {
+      opts = opts || {};
+      var b = document.createElement("button");
+      b.className = "pager-btn";
+      b.type = "button";
+      b.innerHTML = label;
+      if (opts.disabled) b.disabled = true;
+      if (opts.current) { b.setAttribute("aria-current", "page"); }
+      if (opts.label) b.setAttribute("aria-label", opts.label);
+      b.addEventListener("click", function () {
+        if (page === siteState.page) return;
+        siteState.page = page;
+        renderSites(true);
+      });
+      sitesPager.appendChild(b);
+      return b;
+    }
+    function gap() { var g = document.createElement("span"); g.className = "pager-gap"; g.textContent = "…"; sitesPager.appendChild(g); }
+
+    btn('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg> Prev',
+        Math.max(1, siteState.page - 1), { disabled: siteState.page === 1, label: "Previous page" });
+
+    var list = [];
+    for (var i = 1; i <= pages; i++) {
+      if (i === 1 || i === pages || Math.abs(i - siteState.page) <= 1) list.push(i);
+    }
+    var prev = 0;
+    list.forEach(function (n) {
+      if (prev && n - prev > 1) gap();
+      btn(String(n), n, { current: n === siteState.page, label: "Page " + n });
+      prev = n;
+    });
+
+    btn('Next <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>',
+        Math.min(pages, siteState.page + 1), { disabled: siteState.page === pages, label: "Next page" });
+
+    var from = (siteState.page - 1) * PER_PAGE + 1;
+    var to = Math.min(siteState.page * PER_PAGE, total);
+    sitesInfo.textContent = "Showing " + from + "–" + to + " of " + total + " sites";
+  }
+
+  function renderSites(animate) {
+    if (!sitesGrid) return;
+    var list = filteredSites();
+    var pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+    if (siteState.page > pages) siteState.page = pages;
+    var slice = list.slice((siteState.page - 1) * PER_PAGE, siteState.page * PER_PAGE);
+
+    sitesGrid.innerHTML = "";
+    slice.forEach(function (site) { sitesGrid.appendChild(siteCard(site)); });
+    sitesEmpty.style.display = list.length ? "none" : "block";
+    renderPager(list.length, pages);
+    /* pre-generate the next page's screenshots while the user reads this one */
+    warmShots(list.slice(siteState.page * PER_PAGE, (siteState.page + 1) * PER_PAGE));
+    bindGlow();
+
+    if (window.gsap && !reduced && animate) {
+      window.gsap.fromTo(sitesGrid.children, { autoAlpha: 0, y: 24 },
+        { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.06, ease: "power2.out", clearProps: "transform" });
+      sitesGrid.querySelectorAll(".reveal").forEach(function (el) { el.setAttribute("data-revealed", "1"); });
+    } else if (animate) {
+      sitesGrid.querySelectorAll(".reveal").forEach(function (el) { el.setAttribute("data-revealed", "1"); el.style.opacity = "1"; });
+    } else {
+      bindReveals();
+    }
+  }
+
+  function wirePreview(card, site) {
+    var preview = card.querySelector(".site-preview");
+    var shot = card.querySelector(".site-shot");
+    var frame = card.querySelector(".site-frame");
+    var loadedShot = false, loadedFrame = false, tries = 0;
+
+    function loadShot() {
+      if (loadedShot) return;
+      loadedShot = true;
+      shot.addEventListener("load", function () {
+        /* mShots answers with a tiny placeholder while it renders - retry briefly */
+        if (!site.shot && shot.naturalWidth <= 20 && tries < 4) {
+          tries++;
+          setTimeout(function () { shot.src = shotUrl(site) + "&r=" + tries; }, 1800);
+          return;
+        }
+        shot.classList.add("is-loaded");
+        preview.classList.add("is-ready");
+      });
+      shot.addEventListener("error", function () {
+        if (tries < 2) { tries++; setTimeout(function () { shot.src = shotUrl(site) + "&r=" + tries; }, 1500); }
+        else { preview.classList.add("is-ready"); shot.remove(); }
+      });
+      if ("fetchPriority" in shot) shot.fetchPriority = "high";
+      shot.src = shot.dataset.shot;
+    }
+    function loadFrame() {
+      if (loadedFrame) return;
+      loadedFrame = true;
+      frame.addEventListener("load", function () { frame.classList.add("is-visible"); });
+      frame.src = frame.dataset.src;
+    }
+
+    /* screenshot starts loading well before the card is on screen */
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { loadShot(); io.disconnect(); } });
+      }, { rootMargin: "600px" });
+      io.observe(card);
+    } else { loadShot(); }
+
+    /* intent signals: connect on pointer approach, load the live frame on hover */
+    card.addEventListener("pointerenter", function () { preconnect(site.url); loadShot(); }, { passive: true });
+    card.addEventListener("mouseenter", function () { loadFrame(); });
+    card.addEventListener("focusin", function () { preconnect(site.url); loadShot(); loadFrame(); });
+    card.addEventListener("touchstart", function () { preconnect(site.url); loadShot(); loadFrame(); }, { passive: true });
+  }
+
+  function buildSites() {
+    buildFilters();
+    renderSites(false);
+    /* background-generate every remaining screenshot at low priority */
+    if ("requestIdleCallback" in window) { requestIdleCallback(function () { warmShots(SITES); }, { timeout: 4000 }); }
+    else { setTimeout(function () { warmShots(SITES); }, 2500); }
+  }
+
+  /* ---------------- Card glow follow ---------------- */
+  function bindGlow() {
+    document.querySelectorAll("[data-tilt]:not([data-glow])").forEach(function (card) {
+      card.setAttribute("data-glow", "1");
+      card.addEventListener("mousemove", function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        card.style.setProperty("--my", (e.clientY - r.top) + "px");
+      });
+    });
+  }
+
+  /* ---------------- Contact form ---------------- */
+  var form = document.getElementById("contactForm");
+  var toast = document.getElementById("toast");
+  var toastMsg = document.getElementById("toastMsg");
+  function showToast(msg) {
+    toastMsg.textContent = msg;
+    if (window.gsap && !reduced) {
+      window.gsap.killTweensOf(toast);
+      window.gsap.fromTo(toast, { autoAlpha: 0, y: 24 },
+        { autoAlpha: 1, y: 0, duration: 0.4, ease: "back.out(1.7)",
+          onComplete: function () { window.gsap.to(toast, { autoAlpha: 0, y: 16, duration: 0.35, delay: 3.2 }); } });
+    } else {
+      toast.style.opacity = "1"; toast.style.transform = "translate(-50%,0)";
+      setTimeout(function () { toast.style.opacity = "0"; }, 3400);
+    }
+  }
+  function markError(id, bad) {
+    var field = document.getElementById(id).closest(".field");
+    field.classList.toggle("has-error", bad);
+    document.getElementById(id).setAttribute("aria-invalid", bad ? "true" : "false");
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = document.getElementById("cf-name");
+    var email = document.getElementById("cf-email");
+    var msg = document.getElementById("cf-msg");
+    var badName = name.value.trim().length < 2;
+    var badEmail = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim());
+    var badMsg = msg.value.trim().length < 20;
+    markError("cf-name", badName);
+    markError("cf-email", badEmail);
+    markError("cf-msg", badMsg);
+    var firstBad = badName ? name : badEmail ? email : badMsg ? msg : null;
+    if (firstBad) {
+      firstBad.focus();
+      if (window.gsap && !reduced) window.gsap.fromTo(form, { x: -6 }, { x: 0, duration: 0.5, ease: "elastic.out(1,0.35)" });
+      showToast("Please fix the highlighted fields.");
+      return;
+    }
+    form.reset();
+    showToast("Message sent — I'll reply within 24 hours.");
+  });
+  ["cf-name", "cf-email", "cf-msg"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", function () { markError(id, false); });
+  });
+
+
+  /* ---------------- Animated slogan ---------------- */
+  var ROTATE_WORDS = ["custom WordPress themes.", "responsive client sites.", "Figma-to-code builds.", "fast, secure websites."];
+  var rotText = document.getElementById("rotText");
+  var rotIndex = 0, rotTimer = null;
+
+  function splitChars(el) {
+    var text = el.textContent;
+    el.textContent = "";
+    var chars = [];
+    for (var i = 0; i < text.length; i++) {
+      var span = document.createElement("span");
+      span.className = text[i] === " " ? "ch sp" : "ch";
+      span.textContent = text[i] === " " ? "\u00A0" : text[i];
+      el.appendChild(span);
+      chars.push(span);
+    }
+    return chars;
+  }
+
+  function rotateSlogan() {
+    if (!rotText || !window.gsap || reduced) return;
+    rotIndex = (rotIndex + 1) % ROTATE_WORDS.length;
+    var out = rotText.querySelectorAll(".ch");
+    var tl = window.gsap.timeline();
+    if (out.length) {
+      tl.to(out, {
+        yPercent: -115, autoAlpha: 0, rotateX: -55, duration: 0.42,
+        stagger: 0.022, ease: "power3.in"
+      });
+    }
+    tl.add(function () {
+      rotText.textContent = ROTATE_WORDS[rotIndex];
+      var chars = splitChars(rotText);
+      window.gsap.fromTo(chars,
+        { yPercent: 115, autoAlpha: 0, rotateX: 55 },
+        { yPercent: 0, autoAlpha: 1, rotateX: 0, duration: 0.55, stagger: 0.028, ease: "back.out(1.6)" });
+    });
+  }
+
+  function startSlogan() {
+    if (!rotText) return;
+    if (!window.gsap || reduced) { rotText.textContent = ROTATE_WORDS[0]; return; }
+    var chars = splitChars(rotText);
+    window.gsap.set(chars, { yPercent: 115, autoAlpha: 0, rotateX: 55 });
+    return chars;
+  }
+
+  function scheduleRotation() {
+    if (!window.gsap || reduced || rotTimer) return;
+    rotTimer = setInterval(function () {
+      if (document.hidden) return;
+      if (!document.getElementById("view-home").classList.contains("is-active")) return;
+      rotateSlogan();
+    }, 5000);
+  }
+
+  /* ---------------- GSAP animations ---------------- */
+  var heroPlayed = false;
+  function runHero() {
+    if (heroPlayed) return;
+    heroPlayed = true;
+    if (!window.gsap || reduced) { startSlogan(); countUp(); return; }
+    var items = document.querySelectorAll("#view-home [data-hero]");
+    var lineChars = splitChars(document.getElementById("sloganLine"));
+    var rotChars = startSlogan();
+    var rule = document.querySelector(".slogan-rule");
+
+    window.gsap.set(items, { autoAlpha: 0, y: 28 });
+    window.gsap.set(lineChars, { yPercent: 110, autoAlpha: 0 });
+    window.gsap.set(rule, { scaleX: 0 });
+
+    var tl = window.gsap.timeline({ defaults: { ease: "power3.out", duration: 0.7 } });
+    tl.from(".site-header", { y: -70, autoAlpha: 0, duration: 0.6 })
+      .to(items, { autoAlpha: 1, y: 0, stagger: 0.09, clearProps: "transform" }, "-=0.25")
+      .to(lineChars, { yPercent: 0, autoAlpha: 1, duration: 0.65, stagger: 0.028, ease: "power3.out" }, "-=0.55")
+      .to(rotChars, { yPercent: 0, autoAlpha: 1, rotateX: 0, duration: 0.6, stagger: 0.03, ease: "back.out(1.6)" }, "-=0.35")
+      .to(rule, { scaleX: 1, duration: 0.8, ease: "expo.out" }, "-=0.45")
+      .add(scheduleRotation, "-=0.2");
+    countUp();
+  }
+  function countUp() {
+    document.querySelectorAll("[data-count]").forEach(function (el) {
+      var target = parseFloat(el.dataset.count);
+      var suffix = el.dataset.suffix || "";
+      var decimals = String(target).indexOf(".") > -1 ? 1 : 0;
+      if (!window.gsap || reduced) { el.textContent = target.toFixed(decimals) + suffix; return; }
+      var obj = { v: 0 };
+      window.gsap.to(obj, {
+        v: target, duration: 1.4, delay: 0.6, ease: "power2.out",
+        onUpdate: function () { el.textContent = obj.v.toFixed(decimals) + suffix; }
+      });
+    });
+  }
+  function bindReveals() {
+    if (!window.gsap || !window.ScrollTrigger || reduced) {
+      document.querySelectorAll(".reveal").forEach(function (el) { el.style.opacity = "1"; });
+      return;
+    }
+    document.querySelectorAll(".view.is-active .reveal:not([data-revealed])").forEach(function (el) {
+      el.setAttribute("data-revealed", "1");
+      window.gsap.fromTo(el, { autoAlpha: 0, y: 40 }, {
+        autoAlpha: 1, y: 0, duration: 0.7, ease: "power2.out", clearProps: "transform",
+        scrollTrigger: { trigger: el, start: "top 88%", once: true }
+      });
+    });
+  }
+  function magnetics() {
+    if (!window.gsap || reduced || window.matchMedia("(hover: none)").matches) return;
+    document.querySelectorAll("[data-magnetic]").forEach(function (el) {
+      el.addEventListener("mousemove", function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left - r.width / 2) * 0.28;
+        var y = (e.clientY - r.top - r.height / 2) * 0.35;
+        window.gsap.to(el, { x: x, y: y, duration: 0.35, ease: "power3.out" });
+      });
+      el.addEventListener("mouseleave", function () {
+        window.gsap.to(el, { x: 0, y: 0, duration: 0.5, ease: "elastic.out(1,0.4)" });
+      });
+    });
+  }
+
+  function boot() {
+    if (window.gsap && window.ScrollTrigger) {
+      window.gsap.registerPlugin(window.ScrollTrigger);
+      window.gsap.config({ nullTargetWarn: false });
+    }
+    buildSites();
+    bindGlow();
+    showView(routeName(), false);
+    runHero();
+    bindReveals();
+    magnetics();
+  }
+  if (document.readyState === "complete") { boot(); }
+  else { window.addEventListener("load", boot); }
+})();
+</script>
+</body>
+</html>
